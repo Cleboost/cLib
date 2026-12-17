@@ -8,15 +8,18 @@ Petite bibliothèque Java sans Gradle ni dépendance externe, prête à être co
 cLib/
 ├── src/
 │   ├── com/cleboost/clib/
+│   │   ├── Ansi.java              <- Constantes et helpers couleurs/styles ANSI
 │   │   ├── MenuBuilder.java       <- Création et gestion de menus console
 │   │   └── TableBuilder.java      <- Affichage de tableaux ASCII formatés
 │   └── fr/btsciel/
 │       └── In.java                <- Classe de saisie clavier (package fr.btsciel)
 ├── examples/
+│   ├── AnsiExample.java           <- Exemples Ansi prêts à lancer
 │   ├── MenuBuilderExample.java    <- Exemples MenuBuilder prêts à lancer
 │   └── TableBuilderExample.java   <- Exemples TableBuilder prêts à lancer
 └── test/
     └── com/cleboost/clib/
+        ├── AnsiTest.java          <- Tests autonomes Ansi
         ├── MenuBuilderTest.java   <- Tests autonomes MenuBuilder
         └── TableBuilderTest.java  <- Tests autonomes TableBuilder
 ```
@@ -80,10 +83,21 @@ TableBuilder.of("Nom", "Age")
         .print();
 ```
 
+## Utilisation de `Ansi`
+
+```java
+import com.cleboost.clib.Ansi;
+
+System.out.println(Ansi.GREEN + "Succès !" + Ansi.RESET);
+System.out.println(Ansi.colorize("Erreur critique", Ansi.BOLD, Ansi.RED));
+System.out.println(Ansi.gradient("Dégradé !", 0, 220, 255, 255, 50, 200, Ansi.BOLD));
+```
+
 ## Compiler et lancer les tests
 
 ```bash
 javac -d out src/fr/btsciel/In.java src/com/cleboost/clib/*.java test/com/cleboost/clib/*.java
+java -cp out com.cleboost.clib.AnsiTest
 java -cp out com.cleboost.clib.MenuBuilderTest
 java -cp out com.cleboost.clib.TableBuilderTest
 ```
