@@ -1,0 +1,15 @@
+# Compilation output
+out/
+bin/
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs & temporary files
+*.log
+hs_err_pid*
+
+# OS files
+.DS_Store
+Thumbs.db
