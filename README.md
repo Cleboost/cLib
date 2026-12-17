@@ -10,17 +10,20 @@ cLib/
 │   ├── com/cleboost/clib/
 │   │   ├── Ansi.java              <- Constantes et helpers couleurs/styles ANSI
 │   │   ├── MenuBuilder.java       <- Création et gestion de menus console
+│   │   ├── RandomUtils.java       <- Aléatoire (int, double, chance, pick, shuffle)
 │   │   └── TableBuilder.java      <- Affichage de tableaux ASCII formatés
 │   └── fr/btsciel/
 │       └── In.java                <- Classe de saisie clavier (package fr.btsciel)
 ├── examples/
 │   ├── AnsiExample.java           <- Exemples Ansi prêts à lancer
 │   ├── MenuBuilderExample.java    <- Exemples MenuBuilder prêts à lancer
+│   ├── RandomUtilsExample.java    <- Exemples RandomUtils prêts à lancer
 │   └── TableBuilderExample.java   <- Exemples TableBuilder prêts à lancer
 └── test/
     └── com/cleboost/clib/
         ├── AnsiTest.java          <- Tests autonomes Ansi
         ├── MenuBuilderTest.java   <- Tests autonomes MenuBuilder
+        ├── RandomUtilsTest.java   <- Tests autonomes RandomUtils
         └── TableBuilderTest.java  <- Tests autonomes TableBuilder
 ```
 
@@ -93,11 +96,23 @@ System.out.println(Ansi.colorize("Erreur critique", Ansi.BOLD, Ansi.RED));
 System.out.println(Ansi.gradient("Dégradé !", 0, 220, 255, 255, 50, 200, Ansi.BOLD));
 ```
 
+## Utilisation de `RandomUtils`
+
+```java
+import com.cleboost.clib.RandomUtils;
+
+int de = RandomUtils.randomInt(1, 6);
+double note = RandomUtils.randomDouble(0.0, 20.0);
+boolean critique = RandomUtils.chance(0.25);
+String gagnant = RandomUtils.pick(List.of("Alice", "Bob"));
+```
+
 ## Compiler et lancer les tests
 
 ```bash
 javac -d out src/fr/btsciel/In.java src/com/cleboost/clib/*.java test/com/cleboost/clib/*.java
 java -cp out com.cleboost.clib.AnsiTest
 java -cp out com.cleboost.clib.MenuBuilderTest
+java -cp out com.cleboost.clib.RandomUtilsTest
 java -cp out com.cleboost.clib.TableBuilderTest
 ```
